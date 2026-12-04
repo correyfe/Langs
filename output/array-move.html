@@ -1,0 +1,53 @@
+<div id="array-move-demo">
+  <div class="text-small">A = [10, 20, 30, 40, 50, 60] · start = 2 · m = 3</div>
+  <div class="cells" role="img" aria-label="Текущее состояние массива"></div>
+  <div class="tabular-nums" data-vars></div>
+  <div data-action aria-live="polite"></div>
+  <div class="viz-controls">
+    <button class="btn" data-back>Назад</button>
+    <button class="btn btn-primary" data-next>Следующий шаг</button>
+    <span class="text-small" data-step></span>
+  </div>
+</div>
+<style>
+#array-move-demo {display:grid;gap:calc(var(--font-size-base) * 1);color:var(--foreground)}
+#array-move-demo .cells {display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+#array-move-demo .cell {text-align:center;display:grid;gap:8px;padding:12px 0;background:var(--muted);color:var(--foreground)}
+#array-move-demo .cell.changed {background:color-mix(in srgb,var(--viz-series-1) 23%,var(--background))}
+#array-move-demo .index {color:var(--muted-foreground)}
+</style>
+<script>
+(() => {
+ const root = document.getElementById('array-move-demo');
+ const a = [10,20,30,40,50,60], steps = [];
+ function record(i,j,temp,action,changed=-1) {steps.push({a:[...a],i,j,temp,action,changed});}
+ record('—','—','—','Начало: переносим 30, 40, 50 в начало массива.');
+ for(let i=0;i<3;i++) {
+   const temp=a[2+i];
+   record(i,'—',temp,`temp = A[${2+i}] → сохраняем ${temp}.`,2+i);
+   for(let j=2+i;j>i;j--) {
+     a[j]=a[j-1];
+     record(i,j,temp,`A[${j}] = A[${j-1}] → копируем ${a[j]} на одну позицию вправо.`,j);
+   }
+   a[i]=temp;
+   record(i,i,temp,`A[${i}] = temp → ставим ${temp} на освободившееся место.`,i);
+ }
+ record(3,'—','—','i = m: цикл завершён. Блок 30, 40, 50 теперь в начале.');
+ let pos=0;
+ const cells=root.querySelector('.cells'), vars=root.querySelector('[data-vars]'), action=root.querySelector('[data-action]');
+ const back=root.querySelector('[data-back]'), next=root.querySelector('[data-next]'), counter=root.querySelector('[data-step]');
+ function draw() {
+   const s=steps[pos];
+   cells.innerHTML=s.a.map((v,k)=>`<div class="cell ${k===s.changed?'changed':''}"><span class="index text-small">[${k}]</span><strong>${v}</strong><span class="text-small">${k===s.changed?'↑':'·'}</span></div>`).join('');
+   cells.setAttribute('aria-label','Массив: '+s.a.join(', '));
+   vars.textContent=`i = ${s.i} · j = ${s.j} · temp = ${s.temp}`;
+   action.textContent=s.action; counter.textContent=`Шаг ${pos} из ${steps.length-1}`;
+   back.disabled=pos===0;next.disabled=pos===steps.length-1;
+ }
+ function restore(state) {const n=state?.modelContent?.step;pos=Number.isInteger(n)?Math.max(0,Math.min(n,steps.length-1)):0;draw();}
+ function move(delta) {pos=Math.max(0,Math.min(pos+delta,steps.length-1));draw();if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{step:pos,array:steps[pos].a,start:2,m:3},privateContent:null}).catch(()=>{});}
+ back.addEventListener('click',()=>move(-1)); next.addEventListener('click',()=>move(1));
+ window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)restore(e.detail.globals.widgetState);});
+ restore(window.openai?.widgetState);
+})();
+</script>

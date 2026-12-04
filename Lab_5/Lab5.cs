@@ -1,8 +1,4 @@
-﻿using System;
-
-//Реализовать действия над массивами.
-
-class Program
+﻿class Program
 {
     static void Main()
     {
@@ -10,17 +6,19 @@ class Program
         int n, temp;
         int[] a;
 
-        // 1. REVERSE
+        // 1
         Console.WriteLine("Reverse");
 
         Console.Write("Длина массива: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
             a[i] = r.Next(-15, 16);
 
-        Console.WriteLine("Массив: " + string.Join(" ", a));
+        Console.Write("Массив: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
         for (int i = 0; i < n / 2; i++)
         {
@@ -29,20 +27,24 @@ class Program
             a[n - 1 - i] = temp;
         }
 
-        Console.WriteLine("Reverse: " + string.Join(" ", a));
+        Console.Write("Reverse: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
 
-        // 2. SORT
+        // 2
         Console.WriteLine("\nSort");
 
         Console.Write("Длина массива: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
             a[i] = r.Next(-15, 16);
 
-        Console.WriteLine("Массив: " + string.Join(" ", a));
+        Console.Write("Массив: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
         for (int i = 0; i < n - 1; i++)
         {
@@ -57,35 +59,41 @@ class Program
             }
         }
 
-        Console.WriteLine("Sort: " + string.Join(" ", a));
+        Console.Write("Sort: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
 
-        // 3. CLEAR
+        // 3
         Console.WriteLine("\nClear");
 
         Console.Write("Длина массива: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
             a[i] = r.Next(-15, 16);
 
-        Console.WriteLine("Массив: " + string.Join(" ", a));
+        Console.Write("Массив: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
         Console.Write("Количество элементов: ");
-        int count = Convert.ToInt32(Console.ReadLine());
+        int count = int.Parse(Console.ReadLine());
 
         for (int i = 0; i < count; i++)
             a[i] = 0;
 
-        Console.WriteLine("Clear: " + string.Join(" ", a));
+        Console.Write("Clear: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
 
-        // 4. COPY
+        // 4
         Console.WriteLine("\nCopy");
 
         Console.Write("Длина массивов: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
 
         a = new int[n];
         int[] b = new int[n];
@@ -96,32 +104,40 @@ class Program
             b[i] = r.Next(-15, 16);
         }
 
-        Console.WriteLine("Массив 1: " + string.Join(" ", a));
-        Console.WriteLine("Массив 2: " + string.Join(" ", b));
+        Console.Write("Массив 1: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
+        Console.Write("Массив 2: ");
+        for (int i = 0; i < b.Length; i++) Console.Write(b[i] + " ");
+        Console.WriteLine();
 
         Console.Write("Сколько копировать: ");
-        count = Convert.ToInt32(Console.ReadLine());
+        count = int.Parse(Console.ReadLine());
 
         for (int i = 0; i < count; i++)
             b[i] = a[i];
 
-        Console.WriteLine("Copy: " + string.Join(" ", b));
+        Console.Write("Copy: ");
+        for (int i = 0; i < b.Length; i++) Console.Write(b[i] + " ");
+        Console.WriteLine();
 
 
-        // 5. INDEXOF
+        // 5
         Console.WriteLine("\nIndexOf");
 
         Console.Write("Длина массива: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
             a[i] = r.Next(-15, 16);
 
-        Console.WriteLine("Массив: " + string.Join(" ", a));
+        Console.Write("Массив: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
         Console.Write("Число: ");
-        int x = Convert.ToInt32(Console.ReadLine());
+        int x = int.Parse(Console.ReadLine());
         int index = -1;
 
         for (int i = 0; i < n; i++)
@@ -136,20 +152,22 @@ class Program
         Console.WriteLine("IndexOf: " + index);
 
 
-        // 6. LASTINDEXOF
+        // 6
         Console.WriteLine("\nLastIndexOf");
 
         Console.Write("Длина массива: ");
-        n = Convert.ToInt32(Console.ReadLine());
+        n = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
             a[i] = r.Next(-15, 16);
 
-        Console.WriteLine("Массив: " + string.Join(" ", a));
+        Console.Write("Массив: ");
+        for (int i = 0; i < a.Length; i++) Console.Write(a[i] + " ");
+        Console.WriteLine();
 
         Console.Write("Число: ");
-        x = Convert.ToInt32(Console.ReadLine());
+        x = int.Parse(Console.ReadLine());
         index = -1;
 
         for (int i = n - 1; i >= 0; i--)
