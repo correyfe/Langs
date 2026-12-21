@@ -1,4 +1,6 @@
-﻿class Program
+﻿using System.Globalization;
+
+class Program
 {
     static void Main()
     {
@@ -69,6 +71,9 @@
 
         Console.Write("Длина массива: ");
         n = int.Parse(Console.ReadLine());
+        Console.Write("с какого эл: ");
+        int kl = 0;
+        kl = int.Parse(Console.ReadLine());
         a = new int[n];
 
         for (int i = 0; i < n; i++)
@@ -81,7 +86,7 @@
         Console.Write("Количество элементов: ");
         int count = int.Parse(Console.ReadLine());
 
-        for (int i = 0; i < count; i++)
+        for (int i = kl; i < count + kl; i++)
             a[i] = 0;
 
         Console.Write("Clear: ");
